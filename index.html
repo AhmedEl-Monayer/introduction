@@ -27,6 +27,10 @@
       <button class="tab-btn" data-tab="l4">04 <span>Windows &amp; Word</span><i class="dot"></i></button>
       <button class="tab-btn" data-tab="l5">05 <span>Excel &amp; PowerPoint</span><i class="dot"></i></button>
       <button class="tab-btn" data-tab="l6">06 <span>أنظمة الأعداد</span><i class="dot"></i></button>
+      <button class="tab-btn" data-tab="l7">07 <span>البوابات المنطقية</span><i class="dot"></i></button>
+      <button class="tab-btn" data-tab="l8">08 <span>الخوارزميات</span><i class="dot"></i></button>
+      <button class="tab-btn" data-tab="l9">09 <span>Python (أ)</span><i class="dot"></i></button>
+      <button class="tab-btn" data-tab="l10">10 <span>Python (ب)</span><i class="dot"></i></button>
       <button class="tab-btn" data-tab="exercises">📝 <span>التمرينات</span></button>
       <button class="tab-btn" data-tab="exam">🏆 <span>اختبار شامل</span></button>
       <button class="tab-btn" data-tab="leaderboard">🥇 <span>الليدربورد</span></button>
@@ -3864,6 +3868,875 @@
 
   <div id="quiz-l6"></div>
 </section>
+
+<!-- ============================================================
+     LECTURE 7 — Logic Gates
+============================================================ -->
+<section class="tab-panel" id="tab-l7">
+  <div class="hero">
+    <span class="eyebrow">🚪 المحاضرة 7</span>
+    <h1>البوابات المنطقية <span class="grad">(Logic Gates)</span></h1>
+    <p class="lead">
+      البوابات المنطقية هي الدوائر الإلكترونية الأساسية التي تبنى منها كل الأنظمة الرقمية.
+      تتخذ قرارات منطقية بناءً على إشارات الدخل (0 أو 1) وتنتج خرجًا منطقيًا.
+    </p>
+    <div class="chips">
+      <span class="chip">4 بوابات أساسية</span>
+      <span class="chip">4 بوابات مشتقة</span>
+      <span class="chip">جداول حقيقة</span>
+      <span class="chip">معادلات بولية</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>تعريف البوابات المنطقية</h2>
+    </div>
+    <p>البوابات المنطقية (Logic Gates) هي دوائر إلكترونية رقمية تستقبل إشارات كهربائية كمدخلات (Inputs) وتنتج خرجًا منطقيًا (Output) بناءً على عملية منطقية محددة. كل بوابة تؤدي عملية منطقية بسيطة، وبتركيبها معًا نبني دوائر معقدة مثل المعالجات والذاكرات.</p>
+    <div class="card">
+      <h4>التصنيف:</h4>
+      <ul class="clean">
+        <li><b>البوابات الأساسية (Basic Gates):</b> Buffer، NOT، AND، OR — 4 بوابات.</li>
+        <li><b>البوابات المشتقة (Derived Gates):</b> NAND، NOR، XOR، XNOR — 4 بوابات.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>البوابات الأساسية</h2>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔹 Buffer</h4>
+            <p>تمرير الإشارة كما هي</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>Buffer</h4>
+            <p><b>الرمز:</b> مثلث يشير لليمين<br>
+            <b>المعادلة:</b> Y = A<br>
+            <b>جدول الحقيقة:</b> 0→0، 1→1<br>
+            <b>الوظيفة:</b> دائرة عزل لتضخيم الإشارات وتنظيف الضوضاء دون تغيير المنطق.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔹 NOT (Inverter)</h4>
+            <p>عكس الإشارة</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>NOT</h4>
+            <p><b>الرمز:</b> مثلث + فقاعة على المخرج<br>
+            <b>المعادلة:</b> Y = A'<br>
+            <b>جدول الحقيقة:</b> 0→1، 1→0<br>
+            <b>الوظيفة:</b> المخرج معكوس المدخل.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔹 AND</h4>
+            <p>ضرب منطقي — المخرج 1 فقط إذا الكل 1</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>AND</h4>
+            <p><b>الرمز:</b> شكل D<br>
+            <b>المعادلة:</b> Y = A · B<br>
+            <b>جدول الحقيقة:</b> 00→0، 01→0، 10→0، 11→1<br>
+            <b>الوظيفة:</b> "الكل صحيح". للثلاثة مدخلات: Y = A·B·C، المخرج 1 فقط في 111.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔹 OR</h4>
+            <p>جمع منطقي — المخرج 1 إذا وجد 1 واحد على الأقل</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>OR</h4>
+            <p><b>الرمز:</b> شكل منحني<br>
+            <b>المعادلة:</b> Y = A + B<br>
+            <b>جدول الحقيقة:</b> 00→0، 01→1، 10→1، 11→1<br>
+            <b>الوظيفة:</b> "واحد على الأقل صحيح". للثلاثة: Y = A+B+C، فقط 000 تعطي 0.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>البوابات المشتقة</h2>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔸 NAND</h4>
+            <p>AND + NOT (عكس AND)</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>NAND</h4>
+            <p><b>الرمز:</b> AND + فقاعة على المخرج<br>
+            <b>المعادلة:</b> Y = (A · B)'<br>
+            <b>قانون دي مورجان:</b> (A·B)' = A' + B' (Bubbled OR)<br>
+            <b>جدول الحقيقة:</b> 00→1، 01→1، 10→1، 11→0<br>
+            <b>ملاحظة:</b> بوابة شاملة (Universal) — يمكن بناء أي دائرة منها.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔸 NOR</h4>
+            <p>OR + NOT (عكس OR)</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>NOR</h4>
+            <p><b>الرمز:</b> OR + فقاعة على المخرج<br>
+            <b>المعادلة:</b> Y = (A + B)'<br>
+            <b>قانون دي مورجان:</b> (A+B)' = A' · B' (Bubbled AND)<br>
+            <b>جدول الحقيقة:</b> 00→1، 01→0، 10→0، 11→0<br>
+            <b>ملاحظة:</b> بوابة شاملة أيضًا.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔸 XOR</h4>
+            <p>Exclusive OR — المخرج 1 إذا اختلف المدخلان</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>XOR</h4>
+            <p><b>الرمز:</b> مثل OR بخط إضافي<br>
+            <b>المعادلة:</b> Y = A ⊕ B = A'B + AB'<br>
+            <b>جدول الحقيقة:</b> 00→0، 01→1، 10→1، 11→0<br>
+            <b>الوظيفة:</b> "فردي" — المخرج 1 عندما يكون عدد الـ 1s فرديًا.<br>
+            <b>للثلاثة:</b> Y = A ⊕ B ⊕ C (زوجية فردية).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <h4>🔸 XNOR</h4>
+            <p>عكس XOR — المساواة</p>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>XNOR (Equivalence)</h4>
+            <p><b>الرمز:</b> XOR + فقاعة على المخرج<br>
+            <b>المعادلة:</b> Y = (A ⊕ B)'<br>
+            <b>جدول الحقيقة:</b> 00→1، 01→0، 10→0، 11→1<br>
+            <b>الوظيفة:</b> "زوجي أو صفر" — المخرج 1 إذا تساوى المدخلان (00 أو 11).<br>
+            <b>تطبيق:</b> مقارنات المساواة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>المدخلات المتعددة (Multiple Inputs)</h2>
+    </div>
+    <p>البوابات AND، OR، NAND، NOR، XOR، XNOR يمكن أن يكون لها أكثر من مدخلين:</p>
+    <div class="card">
+      <table class="data-table">
+        <thead>
+          <tr><th>البوابة</th><th>2 مدخلات</th><th>3 مدخلات</th><th>قاعدة عامة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AND</td><td>Y = A·B</td><td>Y = A·B·C</td><td>المخرج 1 فقط إذا كل المدخلات 1</td></tr>
+          <tr><td>OR</td><td>Y = A+B</td><td>Y = A+B+C</td><td>المخرج 1 إذا وجد 1 واحد على الأقل</td></tr>
+          <tr><td>NAND</td><td>Y = (A·B)'</td><td>Y = (A·B·C)'</td><td>عكس AND</td></tr>
+          <tr><td>NOR</td><td>Y = (A+B)'</td><td>Y = (A+B+C)'</td><td>عكس OR</td></tr>
+          <tr><td>XOR</td><td>Y = A⊕B</td><td>Y = A⊕B⊕C</td><td>زوجية فردية للـ 1s</td></tr>
+          <tr><td>XNOR</td><td>Y = (A⊕B)'</td><td>Y = (A⊕B⊕C)'</td><td>زوجية زوجية للـ 1s (مساواة)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt">عدد صفوف جدول الحقيقة = 2^n حيث n = عدد المدخلات. لـ 3 مدخلات: 8 صفوف. لـ 4 مدخلات: 16 صفًا.</p>
+  </div>
+
+  <div id="quiz-l7"></div>
+</section>
+
+<!-- ============================================================
+     LECTURE 8 — Algorithms, Pseudocode & Flowcharts
+============================================================ -->
+<section class="tab-panel" id="tab-l8">
+  <div class="hero">
+    <span class="eyebrow">📋 المحاضرة 8</span>
+    <h1>الخوارزميات، الكود الوهمي، والمخططات الانسيابية</h1>
+    <p class="lead">
+      قبل كتابة أي سطر كود، تحتاج أن تتعلم كيف تفكر كمبرمج: الخوارزمية (خطوات الحل)،
+      الكود الوهمي (مسودة بالإنجليزية)، والمخطط الانسيابي (تمثيل بصري).
+    </p>
+    <div class="chips">
+      <span class="chip">Algorithm</span>
+      <span class="chip">Pseudocode</span>
+      <span class="chip">Flowchart</span>
+      <span class="chip">6 تمارين عملية</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>الخوارزمية (Algorithm)</h2>
+    </div>
+    <p><b>التعريف:</b> مجموعة خطوات متسلسلة، واضحة، ومحدودة لحل مشكلة أو أداء مهمة.</p>
+    <div class="card">
+      <h4>ثلاث مواصفات أساسية:</h4>
+      <ol class="clean">
+        <li><b>المدخلات والمخرجات (Input/Output):</b> تأخذ صفر أو أكثر من المدخلات، وتنتج مخرجات محددة.</li>
+        <li><b>الانتهائية (Finiteness):</b> يجب أن تنتهي بعد عدد محدود من الخطوات — لا حلقات لا نهائية.</li>
+        <li><b>التحديد/الدقة (Definiteness):</b> كل خطوة يجب أن تكون دقيقة وغير مبهمة — لا مكان للتخمين.</li>
+      </ol>
+    </div>
+    <h4>مثال: التحقق من نتيجة امتحان (درجة النجاح 50)</h4>
+    <ol class="clean">
+      <li>استلام الدرجة من الطالب (Input).</li>
+      <li>قرار: هل الدرجة ≥ 50؟</li>
+      <li>إذا نعم: طباعة "Pass" (ناجح).</li>
+      <li>إذا لا: طباعة "Fail" (راسب).</li>
+      <li>انتهاء.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>الكود الوهمي (Pseudocode)</h2>
+    </div>
+    <p><b>التعريف:</b> وصف غير رسمي، عالي المستوى، للخوارزمية مكتوب بلغة إنجليزية بسيطة (أو العربية).</p>
+    <p><b>المميزات:</b> يتجاهل قواعد اللغات البرمجية (فاصلة منقوطة، أقواس، مسافات بادئية في Python) ويركز فقط على المنطق.</p>
+    <h4>مثال: نفس خوارزمية النجاح/الرسوب</h4>
+    <pre class="code-block"><code>Start
+INPUT score
+IF score >= 50 THEN
+    PRINT "Pass"
+ELSE
+    PRINT "Fail"
+ENDIF
+END</code></pre>
+    <div class="card">
+      <h4>كلمات مفتاحية شائعة:</h4>
+      <ul class="clean">
+        <li><b>INPUT / READ</b> — قراءة بيانات</li>
+        <li><b>PRINT / OUTPUT / WRITE</b> — طباعة/عرض ناتج</li>
+        <li><b>IF ... THEN ... ELSE ... ENDIF</b> — شرط</li>
+        <li><b>WHILE ... DO ... ENDWHILE</b> — حلقة بشرط</li>
+        <li><b>FOR ... TO ... NEXT / ENDFOR</b> — حلقة بعدد معروف</li>
+        <li><b>DO ... WHILE ...</b> — حلقة تنفذ مرة على الأقل</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>المخطط الانسيابي (Flowchart)</h2>
+    </div>
+    <p><b>التعريف:</b> تمثيل بصري/رسومي لمنطق الخوارزمية باستخدام أشكال هندسية قياسية متصلة بأسهم.</p>
+    <h4>الرموز الأساسية:</h4>
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>🔵 بيضاوي (Oval)</h4><p>Start / End</p></div>
+          <div class="flip-face flip-back"><h4>البداية والنهاية</h4><p>يستخدم مرة واحدة للبداية ومرة للنهاية.</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>🔷 معين (Diamond)</h4><p>Decision</p></div>
+          <div class="flip-face flip-back"><h4>القرار/الشرط</h4><p>له مخرجان: Yes (True) و No (False).</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>▭ مستطيل (Rectangle)</h4><p>Process</p></div>
+          <div class="flip-face flip-back"><h4>عملية/معالجة</h4><p>حساب، تعيين متغير، استدعاء دالة، إلخ.</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>▱ متوازي أضلاع (Parallelogram)</h4><p>Input / Output</p></div>
+          <div class="flip-face flip-back"><h4>إدخال/إخراج</h4><p>قراءة بيانات من المستخدم أو طباعة نتائج.</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>➡️ سهم (Flow Line)</h4><p>اتجاه التدفق</p></div>
+          <div class="flip-face flip-back"><h4>خطوط التدفق</h4><p>تربط الرموز وتوضح تسلسل التنفيذ.</p></div>
+        </div>
+      </div>
+    </div>
+    <h4>برامج الرسم الشائعة:</h4>
+    <p>VISIO (مايكروسوفت)، EdrawMax، draw.io، Lucidchart، PowerPoint، حتى Paint للرسومات البسيطة.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>تمارين عملية (من المحاضرة)</h2>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 1</span> حاصل ضرب رقمين</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ A, B
+C = A * B
+PRINT C
+STOP
+
+Flowchart: [Oval: Start] → [Parallelogram: Input A,B] → [Rectangle: C=A*B] → [Parallelogram: Output C] → [Oval: Stop]</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 2</span> الأكبر من ثلاثة أعداد</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ A, B, C
+IF A > B THEN MAX = A ELSE MAX = B
+IF MAX > C THEN PRINT MAX ELSE PRINT C
+STOP</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 3</span> الأصغر من ثلاثة أعداد</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ A, B, C
+Small = A
+IF B < Small THEN Small = B
+IF C < Small THEN Small = C
+PRINT Small
+STOP</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 4</span> الأكبر من N رقم (حلقة)</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ X, N
+LARGE = X
+K = 1
+DO WHILE (K < N)
+    READ X
+    IF X > LARGE THEN LARGE = X
+    K = K + 1
+LOOP
+PRINT LARGE
+STOP</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 5</span> مجموع 1+2+...+100</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+SUM = 0
+I = 1
+WHILE I <= 100
+    SUM = SUM + I
+    I = I + 1
+ENDWHILE
+PRINT SUM
+STOP
+(الناتج: 5050)</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 6</span> مجموع 1+2+...+10 (WHILE)</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+SUM = 0
+COUNT = 1
+WHILE COUNT <= 10
+    SUM = SUM + COUNT
+    COUNT = COUNT + 1
+ENDWHILE
+PRINT SUM
+STOP
+(الناتج: 55)</code></pre>
+    </div>
+  </div>
+
+  <div id="quiz-l8"></div>
+</section>
+
+<!-- ============================================================
+     LECTURE 9 — Python (A)
+============================================================ -->
+<section class="tab-panel" id="tab-l9">
+  <div class="hero">
+    <span class="eyebrow">🐍 المحاضرة 9</span>
+    <h1>البرمجة بلغة <span class="grad">Python (أ)</span></h1>
+    <p class="lead">
+      أساسيات البرمجة، نظرة عامة على اللغات الشائعة، تثبيت بايثون، المتغيرات، أنواع البيانات،
+      قراءة الإدخال، وأول آلة حاسبة.
+    </p>
+    <div class="chips">
+      <span class="chip">9 لغات مقارنة</span>
+      <span class="chip">IDLE &amp; REPL</span>
+      <span class="chip">Variables &amp; Types</span>
+      <span class="chip">Input &amp; Operators</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>ما هي البرمجة؟</h2>
+    </div>
+    <p>البرمجة = عملية إعطاء تعليمات للكمبيوتر لأداء مهام محددة.</p>
+    <p>تُستخدم في: تطبيقات الجوال والكمبيوتر، المواقع، الأجهزة الذكية، السيارات، الأجهزة الطبية، الألعاب، تحليل البيانات، الذكاء الاصطناعي... كل شيء تقريبًا!</p>
+    <div class="card">
+      <h4>الحقيقة:</h4>
+      <p>الكمبيوتر لا يفهم لغات البشر (عربي/إنجليزي). يفهم فقط <b>الكود الثنائي (0 و 1)</b>. لغة البرمجة تعمل كـ <b>مترجم</b>: تكتب بتعليمات بشرية → تترجم إلى أصفار وواحدات ينفذها المعالج.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>نظرة عامة على لغات البرمجة الشائعة</h2>
+    </div>
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>BASIC</h4><p>للمبتدئين — بسيطة ومجانية</p></div>
+          <div class="flip-face flip-back"><h4>BASIC</h4><p><b>الاستخدام:</b> تعلم أساسيات البرمجة<br><b>الميزة:</b> بسيطة جداً، مجانية، سهلة<br><b>العيب:</b> ميزات محدودة، غير مناسبة للبرامج المعقدة</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>Fortran</h4><p>الحسابات العلمية — سريعة</p></div>
+          <div class="flip-face flip-back"><h4>Fortran</h4><p><b>الاستخدام:</b> المسائل الرياضية المعقدة<br><b>الميزة:</b> سرعة عالية<br><b>العيب:</b> نمط كود قديم</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>Visual Basic</h4><p>تطبيقات بواجهة رسومية بسيطة</p></div>
+          <div class="flip-face flip-back"><h4>Visual Basic</h4><p><b>الاستخدام:</b> آلة حاسبة، ألعاب بسيطة<br><b>الميزة:</b> تصميم واجهات بأزرار وقوائم<br><b>العيب:</b> تقنية قديمة</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>Java</h4><p>تطبيقات الجوال — تعمل على أنظمة متعددة</p></div>
+          <div class="flip-face flip-back"><h4>Java</h4><p><b>الاستخدام:</b> تطبيقات Android<br><b>الميزة:</b> تعمل على Windows, Mac, Linux<br><b>العيب:</b> تحتاج أسطر كثيرة لمهام بسيطة</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>JavaScript</h4><p>الويب — تعمل في المتصفح مباشرة</p></div>
+          <div class="flip-face flip-back"><h4>JavaScript</h4><p><b>الاستخدام:</b> تصميم المواقع التفاعلية<br><b>الميزة:</b> تعمل في أي متصفح دون تجميع<br><b>العيب:</b> سهلة الوقوع في أخطاء</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>C#</h4><p>ألعاب الفيديو — مدعومة من مايكروسوفت</p></div>
+          <div class="flip-face flip-back"><h4>C#</h4><p><b>الاستخدام:</b> ألعاب (Unity)، تطبيقات Windows<br><b>الميزة:</b> دعم مايكروسوفت قوي<br><b>العيب:</b> أصعب للتعلم</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>C++</h4><p>Arduino، المتحكمات — تحكم في العتاد</p></div>
+          <div class="flip-face flip-back"><h4>C++</h4><p><b>الاستخدام:</b> الأنظمة المضمنة، محركات الألعاب<br><b>الميزة:</b> تحكم مباشر في العتاد، سريع<br><b>العيب:</b> ليس سهلاً للمبتدئين</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>MATLAB</h4><p>الأكاديميات — مصفوفات ومحاكاة</p></div>
+          <div class="flip-face flip-back"><h4>MATLAB</h4><p><b>الاستخدام:</b> الحسابات الهندسية، الرسوم البيانية<br><b>الميزة:</b> قوي في المصفوفات والمحاكاة<br><b>العيب:</b> ترخيص غالي، يحتاج مساحة كبيرة</p></div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><h4>Python 🐍</h4><p>البسيطة، الشائعة، المجانية</p></div>
+          <div class="flip-face flip-back"><h4>Python</h4><p><b>المميزات:</b> بسيطة للتعلم، شعبية في كل المجالات، مجانية ومفتوحة المصدر<br><b>العيوب:</b> أبطأ في المهام الثقيلة، تحتاج مكتبات خارجية للوظائف المتقدمة<br><b>المجالات:</b> سكريبتات، علم البيانات، AI/ML، ويب، أتمتة...</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>تثبيت وتشغيل Python</h2>
+    </div>
+    <h4>الخطوة 1: التحميل</h4>
+    <p>اذهب إلى <code>python.org</code> → Downloads → اختر نسخة Windows → <b>Install Now</b> (يضيف Python لـ PATH تلقائيًا).</p>
+    <h4>الخطوة 2: فتح IDLE</h4>
+    <p>ابحث عن <b>IDLE</b> في قائمة Start. يفتح نافذتين: <b>Shell</b> (الوضع التفاعلي) ومحرر الملفات.</p>
+    <h4>الطريقة (أ): وضع REPL التفاعلي</h4>
+    <p>في Shell بجانب <code>>>></code> اكتب كودًا واضغط Enter → نتيجة فورية. <b>لا يمكن حفظ الكود.</b></p>
+    <pre class="code-block"><code>>> print("hello")
+hello
+>>> 2 + 3
+5</code></pre>
+    <h4>الطريقة (ب): ملف محفوظ</h4>
+    <p>File → New File → اكتب الكود → File → Save باسم <code>hello.py</code> → Run → Run Module (أو <kbd>F5</kbd>).</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>المتغيرات وأنواع البيانات</h2>
+    </div>
+    <p><b>المتغير:</b> حاوية مسماة لتخزين البيانات. التعيين بـ <code>=</code>.</p>
+    <div class="card">
+      <h4>أنواع البيانات الأساسية في Python:</h4>
+      <table class="data-table">
+        <thead><tr><th>النوع</th><th>الوصف</th><th>مثال</th></tr></thead>
+        <tbody>
+          <tr><td><code>int</code></td><td>أعداد صحيحة (بدون فاصلة)</td><td><code>age = 25</code>, <code>z = -3</code></td></tr>
+          <tr><td><code>float</code></td><td>أعداد عشرية (بفاصلة)</td><td><code>price = 19.99</code>, <code>height = 1.75</code></td></tr>
+          <tr><td><code>str</code></td><td>نصوص (Strings)</td><td><code>name = "Ali"</code>, <code>msg = 'Welcome'</code></td></tr>
+          <tr><td><code>complex</code></td><td>أعداد مركبة</td><td><code>x = 3 + 2j</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>فحص النوع:</h4>
+    <pre class="code-block"><code>>> type(25)
+<class 'int'>
+>>> type("Ali")
+<class 'str'>
+>>> type(1.5)
+<class 'float'></code></pre>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>قراءة إدخال المستخدم (Input)</h2>
+    </div>
+    <p><code>input()</code> تقرأ نصًا من المستخدم وتعيده كـ <code>str</code>.</p>
+    <pre class="code-block"><code># قراءة نص
+name = input("Enter your name: ")
+print("Hello " + name)
+
+# قراءة رقم صحيح
+age = int(input("Enter your age: "))
+print(age + 1)  # يعمل لأن age أصبح int
+
+# قراءة رقم عشري
+height = float(input("Enter height: "))</code></pre>
+    <div class="card">
+      <b>تنبيه:</b> <code>input()</code> ترجع دائمًا نصًا. للأرقام يجب التحويل: <code>int()</code> أو <code>float()</code>.
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>أول آلة حاسبة بسيطة</h2>
+    </div>
+    <pre class="code-block"><code># جمع رقمين من المستخدم
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+result = num1 + num2
+print("The total is:", result)</code></pre>
+    <p class="mt">جرب تغيير <code>+</code> إلى <code>-</code>، <code>*</code>، <code>/</code>، <code>//</code>، <code>%</code>، <code>**</code>.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>العوامل الحسابية (Arithmetic Operators)</h2>
+    </div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>العامل</th><th>العملية</th><th>مثال</th><th>النتيجة</th></tr></thead>
+        <tbody>
+          <tr><td><code>+</code></td><td>جمع</td><td><code>10 + 5</code></td><td>15</td></tr>
+          <tr><td><code>-</code></td><td>طرح</td><td><code>10 - 5</code></td><td>5</td></tr>
+          <tr><td><code>*</code></td><td>ضرب</td><td><code>10 * 5</code></td><td>50</td></tr>
+          <tr><td><code>/</code></td><td>قسمة عادية (float)</td><td><code>10 / 4</code></td><td>2.5</td></tr>
+          <tr><td><code>//</code></td><td>قسمة صحيحة (int)</td><td><code>10 // 3</code></td><td>3</td></tr>
+          <tr><td><code>%</code></td><td>باقي القسمة (Modulo)</td><td><code>10 % 3</code></td><td>1</td></tr>
+          <tr><td><code>**</code></td><td>قوة (Exponentiation)</td><td><code>2 ** 4</code></td><td>16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt"><b>ملاحظة مهمة:</b> رمز <code>^</code> في بايثون هو <b>XOR</b> وليس أسًا. للأس استخدم <code>**</code> أو <code>pow()</code>.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <h2>تحويل الأنظمة الرقمية في Python</h2>
+    </div>
+    <pre class="code-block"><code>d = 15
+print(bin(d))   # '0b1111'
+print(oct(d))   # '0o17'
+print(hex(d))   # '0xf'
+
+# لحذف البادئة:
+print(bin(15)[2:])   # '1111'
+print(oct(15)[2:])   # '17'
+print(hex(15)[2:])   # 'f'</code></pre>
+    <div class="card">
+      <h4>البادئات:</h4>
+      <ul class="clean">
+        <li><code>0b</code> = ثنائي (Binary)</li>
+        <li><code>0o</code> = ثماني (Octal)</li>
+        <li><code>0x</code> = ست عشري (Hexadecimal)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="quiz-l9"></div>
+</section>
+
+<!-- ============================================================
+     LECTURE 10 — Python (B)
+============================================================ -->
+<section class="tab-panel" id="tab-l10">
+  <div class="hero">
+    <span class="eyebrow">🐍 المحاضرة 10</span>
+    <h1>البرمجة بلغة <span class="grad">Python (ب)</span></h1>
+    <p class="lead">
+      17 تمرينًا عمليًا كاملًا مع الكود والناتج: تحويل الأنظمة، المتوسطات، الأكبر/الأصغر،
+      الحسابات الهندسية، تحويل الوحدات، الخصومات، الحلقات، والشروط.
+    </p>
+    <div class="chips">
+      <span class="chip">17 تمرين محلول</span>
+      <span class="chip">Loops &amp; Conditions</span>
+      <span class="chip">Geometry &amp; Math</span>
+      <span class="chip">Lists &amp; Functions</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>تمارين تحويل الأنظمة الرقمية</h2>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 1</span> تحويل 15 إلى ثنائي، ثماني، ست عشري</h4>
+      <pre class="code-block"><code>d = 15
+b = bin(d)
+o = oct(d)
+h = hex(d)
+print(b, o, h)
+# Output: 0b1111 0o17 0xf</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 2</span> متوسط ثلاثة أرقام</h4>
+      <pre class="code-block"><code>num1 = 10
+num2 = 20
+num3 = 30
+average = (num1 + num2 + num3) / 3
+print(average)
+# Output: 20.0</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 3</span> متوسط قائمة باستخدام sum و len</h4>
+      <pre class="code-block"><code>scores = [80, 90, 85, 95]
+S = sum(scores)
+L = len(scores)
+average = S / L
+print(S, L, average)
+# Output: 350 4 87.5</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 4</span> 2 أس 4 (قوة)</h4>
+      <pre class="code-block"><code>base = 2
+power = 4
+result = base ** power
+print(result)
+# Output: 16</code></pre>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>أكبر وأصغر في قائمة</h2>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 5</span> Max و Min</h4>
+      <pre class="code-block"><code>scores = [45, 92, 18, 76]
+x = max(scores)
+y = min(scores)
+print("Max:", x)
+print("Min:", y)
+# Output: Max: 92, Min: 18</code></pre>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>الحسابات الهندسية</h2>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 6</span> مساحة مربع (ضلع 5)</h4>
+      <pre class="code-block"><code>x = 5
+area = x * x   # أو x ** 2
+print(area)
+# Output: 25</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 7</span> مساحة ومحور مستطيل (8 × 3)</h4>
+      <pre class="code-block"><code>L = 8
+W = 3
+area = L * W
+perimeter = 2 * (L + W)
+print("Area:", area)
+print("Perimeter:", perimeter)
+# Output: Area: 24, Perimeter: 22</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 8</span> مساحة ومحيط دائرة (نصف قطر 4، π=3.14)</h4>
+      <pre class="code-block"><code>r = 4
+pi = 3.14
+area = pi * (r ** 2)
+circumference = 2 * pi * r
+print(area, circumference)
+# Output: 50.24 25.12</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 9</span> مساحة مثلث (قاعدة 10، ارتفاع 6)</h4>
+      <pre class="code-block"><code>base = 10
+height = 6
+area = 0.5 * base * height
+print(area)
+# Output: 30.0</code></pre>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>تحويل الوحدات والخصومات</h2>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 10</span> 3.5 كم → أمتار</h4>
+      <pre class="code-block"><code>km = 3.5
+meters = km * 1000
+print(meters)
+# Output: 3500.0</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 11</span> سعر بعد خصم 20% من 100$</h4>
+      <pre class="code-block"><code>main_price = 100
+discount = main_price * 0.2
+final_price = main_price - discount
+print(final_price)
+# Output: 80.0</code></pre>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>الحلقات (for loops)</h2>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 12</span> أرقام 1 إلى 9</h4>
+      <pre class="code-block"><code>for x in range(1, 10):
+    print(x)
+# Output: 1 2 3 4 5 6 7 8 9</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 13</span> الأرقام الفردية فقط (1،3،5،7،9)</h4>
+      <pre class="code-block"><code>for x in range(1, 10, 2):
+    print(x)
+# Output: 1 3 5 7 9</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 14</span> تنازلي: 5،4،3،2،1</h4>
+      <pre class="code-block"><code>for i in range(5, 0, -1):
+    print(i)
+# Output: 5 4 3 2 1</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 15</span> مجموع 1 إلى 5</h4>
+      <pre class="code-block"><code>sum = 0
+for i in range(1, 6):
+    sum = sum + i
+print(sum)
+# Output: 15</code></pre>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>الشروط (if / elif / else)</h2>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 16</span> فحص الإشارة (موجب/سالب/صفر)</h4>
+      <pre class="code-block"><code>x = float(input())
+if x > 0:
+    print("Positive")
+elif x < 0:
+    print("Negative")
+else:
+    print("Zero")
+
+# مثال: Input: 2 → Output: Positive</code></pre>
+    </div>
+    <div class="ex-block">
+      <h4><span class="n">تمرين 17</span> تكرار فحص الإشارة 3 مرات</h4>
+      <pre class="code-block"><code>for i in range(1, 4):
+    x = float(input())
+    if x > 0:
+        print("Positive")
+    elif x < 0:
+        print("Negative")
+    else:
+        print("Zero")
+# كل دورة: قراءة رقم → قرار → طباعة</code></pre>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>مرجع سريع: دوال القوائم المدمجة</h2>
+    </div>
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>الدالة</th><th>الوظيفة</th><th>مثال</th></tr></thead>
+        <tbody>
+          <tr><td><code>len(list)</code></td><td>عدد العناصر</td><td><code>len([80,90,85,95])</code> → 4</td></tr>
+          <tr><td><code>sum(list)</code></td><td>مجموع العناصر الرقمية</td><td><code>sum([80,90,85,95])</code> → 350</td></tr>
+          <tr><td><code>max(list)</code></td><td>أكبر قيمة</td><td><code>max([45,92,18,76])</code> → 92</td></tr>
+          <tr><td><code>min(list)</code></td><td>أصغر قيمة</td><td><code>min([45,92,18,76])</code> → 18</td></tr>
+          <tr><td><code>list.append(x)</code></td><td>إضافة عنصر في النهاية</td><td><code>a=[1,2]; a.append(3)</code> → [1,2,3]</td></tr>
+          <tr><td><code>list.sort()</code></td><td>ترتيب تصاعدي</td><td><code>a=[3,1,2]; a.sort()</code> → [1,2,3]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt"><b>إنشاء قائمة:</b> <code>scores = [80, 90, 85, 95]</code> — بأقواس مربعة.</p>
+  </div>
+
+  <div id="quiz-l10"></div>
+</section>
+
 <!-- ============================================================
      EXERCISES
 ============================================================ -->
@@ -3890,6 +4763,10 @@
       <button class="pill" data-sub="ex-l4">المحاضرة 4</button>
       <button class="pill" data-sub="ex-l5">المحاضرة 5</button>
       <button class="pill" data-sub="ex-l6">المحاضرة 6</button>
+      <button class="pill" data-sub="ex-l7">المحاضرة 7</button>
+      <button class="pill" data-sub="ex-l8">المحاضرة 8</button>
+      <button class="pill" data-sub="ex-l9">المحاضرة 9</button>
+      <button class="pill" data-sub="ex-l10">المحاضرة 10</button>
     </div>
 
     <!-- ===== L1 EXERCISES ===== -->
@@ -4379,6 +5256,418 @@
       </div>
     </div>
   </div>
+
+  <!-- ===== L7 EXERCISES ===== -->
+  <div class="subpanel" id="ex-l7">
+    <div class="ex-head">
+      <b>تمرينات المحاضرة 7 — البوابات المنطقية</b>
+      <p>جداول حقيقة، معادلات بولية، رموز، قوانين دي مورجان، وبوابات شاملة.</p>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">1</span> اكتب جدول الحقيقة الكامل لبوابة NAND بمدخلين (A، B)</h4>
+      <div class="ex-answer">
+        <p><b>الإجابة:</b></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>A</th><th>B</th><th>A·B</th><th>Y = (A·B)'</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>NAND = عكس AND. المخرج 0 فقط عندما يكون المدخلان 1.</p>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">2</span> باستخدام قانون دي مورجان، اكتب المعادل لـ (A + B)' و (A · B)'</h4>
+      <div class="ex-answer">
+        <p><b>الإجابة:</b></p>
+        <ul class="clean">
+          <li><b>(A + B)' = A' · B'</b> — NOR = Bubbled AND</li>
+          <li><b>(A · B)' = A' + B'</b> — NAND = Bubbled OR</li>
+        </ul>
+        <p>قاعدة: "اكسر الخط وغيّر الإشارة" — الكسر (NOT) ينتقل للداخل، والجمع يتحول لضرب والعكس.</p>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">3</span> لماذا تسمى NAND و NOR "بوابات شاملة" (Universal Gates)؟</h4>
+      <div class="ex-answer">
+        <p><b>الإجابة:</b> لأن أي دائرة منطقية (NOT، AND، OR) يمكن بناؤها باستخدام NAND فقط، أو باستخدام NOR فقط.</p>
+        <p><b>أمثلة باستخدام NAND فقط:</b></p>
+        <ul class="clean">
+          <li>NOT: ربط مدخلين NAND معًا (A، A) → المخرج = (A·A)' = A'</li>
+          <li>AND: NAND تليها NOT (أي NAND أخرى بمدخلين موصولين بمخرج الأولى)</li>
+          <li>OR: باستخدام قانون دي مورجان: A+B = (A'·B')' → ثلاث بوابات NAND</li>
+        </ul>
+        <p>نفس الشيء ينطبق على NOR. هذا يجعلها عملية جدًا في تصنيع الدوائر المتكاملة.</p>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">4</span> اكتب المعادلة البولية وجدول الحقيقة لـ XOR بثلاثة مدخلات (A، B، C)</h4>
+      <div class="ex-answer">
+        <p><b>المعادلة:</b> Y = A ⊕ B ⊕ C</p>
+        <p><b>القاعدة:</b> المخرج 1 إذا كان عدد الـ 1s في المدخلات <b>فرديًا</b> (1 أو 3).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>A</th><th>B</th><th>C</th><th>عدد الـ 1s</th><th>Y</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>0 (زوجي)</td><td>0</td></tr>
+              <tr><td>0</td><td>0</td><td>1</td><td>1 (فردي)</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1 (فردي)</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td>2 (زوجي)</td><td>0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1 (فردي)</td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>2 (زوجي)</td><td>0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>2 (زوجي)</td><td>0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>3 (فردي)</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">5</span> قارن بين XOR و XNOR — متى يكون المخرج 1 في كل منهما؟</h4>
+      <div class="ex-answer">
+        <p><b>الإجابة:</b></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>البوابة</th><th>المخرج 1 عندما...</th><th>المعنى</th></tr></thead>
+            <tbody>
+              <tr><td>XOR</td><td>المدخلان مختلفان (01 أو 10) — عدد الـ 1s فردي</td><td>"إما هذا أو ذاك، لكن ليس كلاهما"</td></tr>
+              <tr><td>XNOR</td><td>المدخلان متساويان (00 أو 11) — عدد الـ 1s زوجي (0 أو 2)</td><td>"التساوي / التكافؤ"</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>XNOR = عكس XOR. تُستخدم في مقارنات المساواة وكشف الأخطاء.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== L8 EXERCISES ===== -->
+  <div class="subpanel" id="ex-l8">
+    <div class="ex-head">
+      <b>تمرينات المحاضرة 8 — الخوارزميات والكود الوهمي والمخططات الانسيابية</b>
+      <p>6 تمارين عملية كاملة مع الكود الوهمي والمخططات الانسيابية.</p>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 1</span> حاصل ضرب رقمين</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ A, B
+C = A * B
+PRINT C
+STOP
+
+Flowchart:
+[Oval: Start] → [Parallelogram: Input A,B] → [Rectangle: C=A*B] → [Parallelogram: Output C] → [Oval: Stop]</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 2</span> الأكبر من ثلاثة أعداد</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ A, B, C
+IF A > B THEN MAX = A ELSE MAX = B
+IF MAX > C THEN PRINT MAX ELSE PRINT C
+STOP
+
+Flowchart:
+[Start] → [Input A,B,C] → [Diamond: A>B?] → Yes→[MAX=A] No→[MAX=B] → [Diamond: MAX>C?] → Yes→[Print MAX] No→[Print C] → [Stop]</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 3</span> الأصغر من ثلاثة أعداد</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ A, B, C
+Small = A
+IF B < Small THEN Small = B
+IF C < Small THEN Small = C
+PRINT Small
+STOP</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 4</span> الأكبر من N رقم (حلقة DO WHILE)</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+READ X, N
+LARGE = X
+K = 1
+DO WHILE (K < N)
+    READ X
+    IF X > LARGE THEN LARGE = X
+    K = K + 1
+LOOP
+PRINT LARGE
+STOP</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 5</span> مجموع 1+2+...+100 (حلقة WHILE)</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+SUM = 0
+I = 1
+WHILE I <= 100
+    SUM = SUM + I
+    I = I + 1
+ENDWHILE
+PRINT SUM
+STOP
+(الناتج: 5050)</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 6</span> مجموع 1+2+...+10 (حلقة WHILE)</h4>
+      <pre class="code-block"><code>Pseudocode:
+START
+SUM = 0
+COUNT = 1
+WHILE COUNT <= 10
+    SUM = SUM + COUNT
+    COUNT = COUNT + 1
+ENDWHILE
+PRINT SUM
+STOP
+(الناتج: 55)</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">★</span> رموز المخطط الانسيابي — مراجعة سريعة</h4>
+      <div class="ex-answer">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الشكل</th><th>الاسم</th><th>الوظيفة</th></tr></thead>
+            <tbody>
+              <tr><td>🔵 بيضاوي</td><td>Start / End</td><td>بداية ونهاية البرنامج</td></tr>
+              <tr><td>🔷 معين</td><td>Decision</td><td>شرط (Yes/No)</td></tr>
+              <tr><td>▭ مستطيل</td><td>Process</td><td>عملية/حساب/تعيين</td></tr>
+              <tr><td>▱ متوازي أضلاع</td><td>Input/Output</td><td>إدخال/إخراج بيانات</td></tr>
+              <tr><td>➡️ سهم</td><td>Flow Line</td><td>اتجاه التنفيذ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>برامج الرسم: VISIO، EdrawMax، draw.io، Lucidchart، PowerPoint.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== L9 EXERCISES ===== -->
+  <div class="subpanel" id="ex-l9">
+    <div class="ex-head">
+      <b>تمرينات المحاضرة 9 — Python (أ)</b>
+      <p>المتغيرات، الأنواع، الإدخال، الآلة الحاسبة، العوامل الحسابية، وتحويل الأنظمة.</p>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">1</span> اكتب كود بايثون يقرأ اسم المستخدم وعمره ويطبع رسالة ترحيب</h4>
+      <pre class="code-block"><code>name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+print("Hello " + name)
+print("Next year you will be", age + 1)</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">2</span> آلة حاسبة تجمع رقمين من المستخدم</h4>
+      <pre class="code-block"><code>num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+result = num1 + num2
+print("The total is:", result)</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">3</span> حول العشري 15 إلى ثنائي، ثماني، ست عشري باستخدام دوال بايثون</h4>
+      <pre class="code-block"><code>d = 15
+print(bin(d))   # '0b1111'
+print(oct(d))   # '0o17'
+print(hex(d))   # '0xf'
+
+# بدون البادئة:
+print(bin(15)[2:])   # '1111'
+print(oct(15)[2:])   # '17'
+print(hex(15)[2:])   # 'f'</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">4</span> ما الفرق بين / و // و % و ** في بايثون؟</h4>
+      <div class="ex-answer">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>العامل</th><th>الاسم</th><th>مثال</th><th>النتيجة</th></tr></thead>
+            <tbody>
+              <tr><td>/</td><td>قسمة عادية</td><td>10 / 4</td><td>2.5 (float)</td></tr>
+              <tr><td>//</td><td>قسمة صحيحة</td><td>10 // 3</td><td>3 (int)</td></tr>
+              <tr><td>%</td><td>باقي القسمة</td><td>10 % 3</td><td>1</td></tr>
+              <tr><td>**</td><td>قوة (أس)</td><td>2 ** 4</td><td>16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>تنبيه:</b> رمز ^ في بايثون هو XOR (استثناء أو)، وليس أسًا!</p>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">5</span> أكمل الجدول: نوع البيانات وقيم أمثلة</h4>
+      <div class="ex-answer">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>النوع</th><th>الوصف</th><th>أمثلة</th></tr></thead>
+            <tbody>
+              <tr><td>int</td><td>أعداد صحيحة</td><td>25، -3، 0، 1000</td></tr>
+              <tr><td>float</td><td>أعداد عشرية</td><td>19.99، 1.75، -3.14</td></tr>
+              <tr><td>str</td><td>نصوص</td><td>"Ali"، 'Welcome'، "123"</td></tr>
+              <tr><td>complex</td><td>أعداد مركبة</td><td>3+2j، 1j</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>فحص النوع: <code>type(25)</code> → <code>&lt;class 'int'&gt;</code></p>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">6</span> قراءة رقم عشري من المستخدم وحساب مربعه</h4>
+      <pre class="code-block"><code>x = float(input("Enter a number: "))
+square = x ** 2
+print("Square:", square)
+
+# مثال: Input: 2.5 → Output: Square: 6.25</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">7</span> تحويل 42 إلى Binary، Octal، Hex، والتحقق يدويًا</h4>
+      <div class="ex-answer">
+        <p><b>بايثون:</b></p>
+        <pre class="code-block"><code>print(bin(42))   # '0b101010'
+print(oct(42))   # '0o52'
+print(hex(42))   # '0x2a'</code></pre>
+        <p><b>يدويًا (الثنائي):</b> 42÷2=21 r0، 21÷2=10 r1، 10÷2=5 r0، 5÷2=2 r1، 2÷2=1 r0، 1÷2=0 r1 → <b>101010</b> (من أسفل لأعلى).<br>
+        <b>ثماني:</b> 42÷8=5 r2، 5÷8=0 r5 → <b>52</b>.<br>
+        <b>ست عشري:</b> 42÷16=2 r10(A)، 2÷16=0 r2 → <b>2A</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== L10 EXERCISES ===== -->
+  <div class="subpanel" id="ex-l10">
+    <div class="ex-head">
+      <b>تمرينات المحاضرة 10 — Python (ب)</b>
+      <p>17 تمرينًا عمليًا كاملًا: الهندسة، الحلقات، الشروط، القوائم، والدوال المدمجة.</p>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمارين 1–4</span> تحويل الأنظمة، المتوسطات، القوى</h4>
+      <pre class="code-block"><code># 1) تحويل 15
+d = 15; print(bin(d), oct(d), hex(d))
+# 0b1111 0o17 0xf
+
+# 2) متوسط 10، 20، 30
+print((10+20+30)/3)  # 20.0
+
+# 3) متوسط قائمة [80,90,85,95]
+scores = [80,90,85,95]
+print(sum(scores)/len(scores))  # 87.5
+
+# 4) 2 أس 4
+print(2 ** 4)  # 16 (أيضًا pow(2,4))</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمرين 5</span> أكبر وأصغر في قائمة [45, 92, 18, 76]</h4>
+      <pre class="code-block"><code>scores = [45, 92, 18, 76]
+print("Max:", max(scores))  # 92
+print("Min:", min(scores))  # 18</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمارين 6–9</span> الحسابات الهندسية</h4>
+      <pre class="code-block"><code># 6) مساحة مربع ضلع 5
+print(5 * 5)  # 25
+
+# 7) مستطيل 8×3
+L, W = 8, 3
+print("Area:", L*W, "Perimeter:", 2*(L+W))  # Area: 24, Perimeter: 22
+
+# 8) دائرة نصف قطر 4 (π=3.14)
+r, pi = 4, 3.14
+print("Area:", pi*r**2, "Circumference:", 2*pi*r)  # 50.24, 25.12
+
+# 9) مثلث قاعدة 10، ارتفاع 6
+print(0.5 * 10 * 6)  # 30.0</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمارين 10–11</span> تحويل الوحدات والخصومات</h4>
+      <pre class="code-block"><code># 10) 3.5 كم → متر
+print(3.5 * 1000)  # 3500.0
+
+# 11) خصم 20% من 100
+price = 100
+print(price - price * 0.2)  # 80.0</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمارين 12–15</span> حلقات for</h4>
+      <pre class="code-block"><code># 12) 1 إلى 9
+for x in range(1, 10): print(x)
+
+# 13) فردية فقط: 1،3،5،7،9
+for x in range(1, 10, 2): print(x)
+
+# 14) تنازلي: 5،4،3،2،1
+for i in range(5, 0, -1): print(i)
+
+# 15) مجموع 1+...+5
+s = 0
+for i in range(1, 6): s += i
+print(s)  # 15</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">تمارين 16–17</span> شروط if/elif/else</h4>
+      <pre class="code-block"><code># 16) فحص الإشارة
+x = float(input())
+if x > 0: print("Positive")
+elif x < 0: print("Negative")
+else: print("Zero")
+
+# 17) تكرار 3 مرات
+for i in range(1, 4):
+    x = float(input())
+    if x > 0: print("Positive")
+    elif x < 0: print("Negative")
+    else: print("Zero")</code></pre>
+    </div>
+
+    <div class="ex-block">
+      <h4><span class="n">★</span> دوال القوائم المدمجة — مرجع سريع</h4>
+      <div class="ex-answer">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الدالة</th><th>الوظيفة</th><th>مثال</th></tr></thead>
+            <tbody>
+              <tr><td>len(list)</td><td>عدد العناصر</td><td>len([80,90,85,95]) → 4</td></tr>
+              <tr><td>sum(list)</td><td>مجموع العناصر</td><td>sum([80,90,85,95]) → 350</td></tr>
+              <tr><td>max(list)</td><td>أكبر قيمة</td><td>max([45,92,18,76]) → 92</td></tr>
+              <tr><td>min(list)</td><td>أصغر قيمة</td><td>min([45,92,18,76]) → 18</td></tr>
+              <tr><td>list.append(x)</td><td>إضافة في النهاية</td><td>a=[1,2]; a.append(3) → [1,2,3]</td></tr>
+              <tr><td>list.sort()</td><td>ترتيب تصاعدي</td><td>a=[3,1,2]; a.sort() → [1,2,3]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>إنشاء قائمة: <code>scores = [80, 90, 85, 95]</code> — بأقواس مربعة.</p>
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 <!-- ============================================================
      COMPREHENSIVE EXAM
@@ -4403,8 +5692,9 @@
     <div style="font-size:52px;line-height:1">🎯</div>
     <h3 style="font-size:22px;margin:12px 0 8px">جاهز؟</h3>
     <p style="color:var(--muted);max-width:620px;margin:0 auto 20px">
-      الاختبار يغطي المحاضرات الخمس: التعريف والمبادئ والتاريخ والتصنيفات، العتاد، Windows وWord،
-      Excel وPowerPoint، وأنظمة الأعداد والترميز. لا يوجد وقت محدد — خذ وقتك وفكّر قبل الإجابة.
+      الاختبار يغطي <b>9 محاضرات</b>: التعريف والمبادئ والتاريخ والتصنيفات، العتاد، Windows وWord،
+      Excel وPowerPoint، أنظمة الأعداد والترميز، <b>البوابات المنطقية</b>، <b>الخوارزميات والمخططات الانسيابية</b>،
+      <b>Python (أ)</b> و <b>Python (ب)</b>. لا يوجد وقت محدد — خذ وقتك وفكّر قبل الإجابة.
     </p>
     <button class="btn btn-primary" id="examStart">ابدأ الاختبار الشامل ←</button>
     <p style="font-size:12.5px;color:var(--muted);margin-top:14px">نصيحة: لا تنظر إلى المحتوى أثناء الحل، ثم راجع الأسئلة التي أخطأت فيها.</p>

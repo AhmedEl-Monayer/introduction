@@ -6,13 +6,17 @@
   "use strict";
 
   const QUIZ = (typeof QUIZZES !== "undefined") ? QUIZZES : {};
-  const LECTURES = ["l1", "l3", "l4", "l5", "l6"];
+  const LECTURES = ["l1", "l3", "l4", "l5", "l6", "l7", "l8", "l9", "l10"];
   const LECTURE_NAMES = {
     l1: "المحاضرة 1 و2 — مقدمة في الحوسبة",
     l3: "المحاضرة 3 — العتاد",
     l4: "المحاضرة 4 — Windows وWord",
     l5: "المحاضرة 5 — Excel وPowerPoint",
-    l6: "المحاضرة 6 — أنظمة الأعداد والترميز"
+    l6: "المحاضرة 6 — أنظمة الأعداد والترميز",
+    l7: "المحاضرة 7 — البوابات المنطقية",
+    l8: "المحاضرة 8 — الخوارزميات والمخططات الانسيابية",
+    l9: "المحاضرة 9 — البرمجة بلغة Python (أ)",
+    l10: "المحاضرة 10 — البرمجة بلغة Python (ب)"
   };
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   const TAB_NAMES = ["home", "l1", "l3", "l4", "l5", "l6", "exercises", "exam", "leaderboard"];
@@ -682,7 +686,7 @@
 
     const picked = [];
 
-    // 4 أسئلة عشوائية من كل محاضرة = 20 سؤالًا بتغطية متوازنة
+    // 4 أسئلة عشوائية من كل محاضرة = 36 سؤالًا بتغطية متوازنة (9 محاضرات × 4)
     LECTURES.forEach(key => {
       const lecture = QUIZ[key];
       const pool = lecture && Array.isArray(lecture.questions) ? shuffle(lecture.questions) : [];
@@ -692,7 +696,8 @@
     });
 
     // احتياطي في حال كان بنك الأسئلة أقل من المتوقع
-    if (picked.length < 20) {
+    const targetCount = Math.min(36, picked.length);
+    if (picked.length < targetCount) {
       const used = new Set(picked.map(q => q.q));
       const rest = [];
       LECTURES.forEach(key => {
@@ -701,14 +706,14 @@
           if (!used.has(question.q)) rest.push(Object.assign({}, question, { lecture: key }));
         });
       });
-      picked.push.apply(picked, shuffle(rest).slice(0, 20 - picked.length));
+      picked.push.apply(picked, shuffle(rest).slice(0, targetCount - picked.length));
     }
 
-    const items = shuffle(picked).slice(0, 20);
+    const items = shuffle(picked).slice(0, targetCount);
 
     renderQuiz(container, "exam", items, {
       title: "الاختبار الشامل",
-      subtitle: items.length + " سؤالًا عشوائيًا — 4 من كل محاضرة. أجب عن الكل ثم اضغط «صحّح إجاباتي».",
+      subtitle: items.length + " سؤالًا عشوائيًا — 4 من كل محاضرة (" + LECTURES.length + " محاضرات). أجب عن الكل ثم اضغط «صحّح إجاباتي».",
       retryLabel: "اختبار جديد 🔄",
       onRetry: startExam
     });
