@@ -167,13 +167,17 @@
 
     if (!opts.noHash) setHash(target);
 
+    // Reveal visible sections immediately so tab switches don't leave content invisible.
+    syncReveals();
+
     if (scrollTarget) {
       setTimeout(() => scrollHighlight(scrollTarget), 130);
     } else if (!opts.noScroll) {
       window.scrollTo({ top: 0, behavior: wasActive ? "smooth" : "auto" });
     }
 
-    setTimeout(syncReveals, wasActive ? 0 : 110);
+    requestAnimationFrame(syncReveals);
+    setTimeout(syncReveals, wasActive ? 0 : 120);
 
     document.dispatchEvent(new CustomEvent("cf:tab", {
       detail: { tab: tabName, scrollTarget: scrollTarget }
@@ -254,12 +258,25 @@
     const progress = $("#scrollProgress");
     const toTop = $("#toTop");
 
+    let revealTicking = false;
     const update = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
       if (progress) progress.style.width = pct + "%";
       if (toTop) toTop.classList.toggle("show", window.scrollY > 550);
+
+      // Lightweight fallback so reveal works reliably while scrolling (throttled).
+      if (!revealTicking) {
+        const panel = $(".tab-panel.active");
+        if (panel && panel.querySelector(".reveal:not(.in)")) {
+          revealTicking = true;
+          requestAnimationFrame(() => {
+            revealTicking = false;
+            syncReveals();
+          });
+        }
+      }
     };
 
     on(window, "scroll", update, { passive: true });
@@ -276,14 +293,16 @@
     if (!panel) return;
     $$(".reveal:not(.in)", panel).forEach(el => {
       const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) el.classList.add("in");
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 40) el.classList.add("in");
     });
   }
 
   function initReveals() {
     const targets = $$(".sec");
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach(t => t.classList.add("reveal", "in"));
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach(t => { t.classList.add("reveal", "in"); });
       return;
     }
 
@@ -294,21 +313,32 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.04, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
 
     targets.forEach(t => {
       t.classList.add("reveal");
-      observer.observe(t);
+      const panel = t.closest(".tab-panel");
+      const isActive = panel && panel.classList.contains("active");
+      const r = t.getBoundingClientRect();
+
+      // Only show sections already on screen now; keep below-fold sections for scroll animation.
+      if (isActive && r.top < window.innerHeight * 0.90 && r.bottom > 40) {
+        t.classList.add("in");
+      } else {
+        observer.observe(t);
+      }
     });
 
-    setTimeout(syncReveals, 500);
+    // Re-check after layout settles (fonts/images), but do not force-reveal below-fold sections.
+    requestAnimationFrame(syncReveals);
+    setTimeout(syncReveals, 120);
   }
 
   /* ------------------------------------------------------------
      Flip cards
   ------------------------------------------------------------ */
   function bindFlips(root) {
-    $$(".flip", root).forEach(flip => {
+    $$(".flip, .flip-card", root).forEach(flip => {
       if (flip.dataset.flipBound === "1") return;
       flip.dataset.flipBound = "1";
 
